@@ -12,6 +12,12 @@ MotoLedger es una dApp que permite a un concesionario administrar su operación 
 > **Programa:** `64dHKqRTBciEidqLJqCvTWEGWkR1QqyYDZgomMt9AWCj`  
 > **Aplicación:** [moto-ledger-eta.vercel.app](https://moto-ledger-eta.vercel.app/)
 
+## Ruta del proyecto y aporte propio
+
+**Ruta elegida: proyecto propio.** MotoLedger parte de una propuesta propia para digitalizar la operación de un concesionario de motocicletas y aportar trazabilidad verificable mediante Solana. El propósito es centralizar la gestión del inventario, clientes, ventas y servicios, manteniendo en la blockchain los registros relevantes de cada operación.
+
+El aporte propio comprende el diseño y desarrollo de la solución de extremo a extremo: definición del modelo de cuentas y PDAs, integración del programa desplegado en Solana Devnet, construcción de la interfaz web, conexión de wallets, generación e integración del cliente del programa con Codama, lectura y escritura de datos on-chain, y pruebas unitarias, de interfaz e integración. También se implementaron flujos de gestión para concesionarios, motocicletas, clientes, ventas y servicios, junto con la consulta de operaciones y sus enlaces de verificación.
+
 ## Funcionalidades
 
 ### Concesionarios
@@ -126,6 +132,27 @@ MOTO_LEDGER_DEVNET_RPC_URL=https://api.devnet.solana.com npm run test:devnet
 ```
 
 Si no se configura `MOTO_LEDGER_DEVNET_RPC_URL`, la suite de integración queda omitida durante la ejecución normal de `npm run test`.
+
+## Pruebas y evidencias
+
+### Transacción verificable en Solana Devnet
+
+La siguiente transacción corresponde al **registro de un cliente** desde MotoLedger. Puedes abrirla en Solana Explorer para consultar su estado, instrucciones, firma y detalles on-chain:
+
+<p align="center">
+  <a href="https://explorer.solana.com/tx/VXJqHCWf4Y5bPC7r9SWDFWSotY2HRkteiLtQJtrRPe7ussezbS88nWnRyV37zTEjiUzHseYpUreiTdHshh88Lpj?cluster=devnet" target="_blank" rel="noopener noreferrer">
+    Ver transacción de registro de cliente en Solana Explorer
+  </a>
+</p>
+
+### Cómo probar el proyecto
+
+1. Instala las dependencias y ejecuta la aplicación siguiendo la sección [Ejecución local](#ejecución-local).
+2. Abre la aplicación y conecta una wallet compatible con Solana que tenga SOL de prueba en Devnet.
+3. Confirma que el selector de red esté configurado en **Devnet**.
+4. Selecciona o registra un concesionario y prueba los módulos disponibles: inventario, clientes, ventas y servicios.
+5. Al confirmar una operación on-chain, abre el enlace de transacción que muestra la aplicación o consulta la transacción de ejemplo enlazada arriba.
+6. Ejecuta las pruebas automatizadas con `npm run test`. Para comprobar la integración de solo lectura con el programa desplegado, configura `MOTO_LEDGER_DEVNET_RPC_URL` y ejecuta `npm run test:devnet`, tal como se explica en la sección [Pruebas](#pruebas).
 
 ## Scripts
 
